@@ -1,0 +1,522 @@
+/* ==========================================================
+   PÁGINA DE ANIVERSARIO · estilos
+   Índice:
+     1. Colores y variables
+     2. Estilos generales
+     3. Portada (hero)
+     4. Contador
+     5. Línea de tiempo
+     6. Galería de fotos
+     7. Razones (tarjetas que se voltean)
+     8. Carta
+     9. Pie de página
+   ========================================================== */
+
+
+/* ---------- 1. COLORES Y VARIABLES ----------
+   Cambia aquí los colores de toda la página. */
+:root {
+  --fondo:        #fff6f4;   /* fondo principal (arriba) */
+  --fondo-2:      #ffe9e6;   /* fondo principal (abajo) */
+  --texto:        #4a2a33;   /* color del texto */
+  --texto-suave:  #8a6470;   /* textos secundarios */
+  --rosa:         #d8607a;   /* color de acento */
+  --rosa-claro:   #f2a6b3;
+  --dorado:       #c9975b;   /* fechas de la línea de tiempo */
+  --tarjeta:      #ffffffcc; /* fondo de las tarjetas */
+  --borde:        #f0cdd2;   /* líneas y bordes */
+}
+
+/* Modo oscuro: se activa solo si el dispositivo lo usa */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo:       #1d1217;
+    --fondo-2:     #2a1a22;
+    --texto:       #fbe9ec;
+    --texto-suave: #c9a3ad;
+    --rosa:        #ef7f97;
+    --rosa-claro:  #8a3b4e;
+    --dorado:      #e0b27a;
+    --tarjeta:     #2f1d26cc;
+    --borde:       #4a2d38;
+  }
+}
+
+/* Quita las animaciones a quien las tiene desactivadas en su dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 2. ESTILOS GENERALES ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(180deg, var(--fondo), var(--fondo-2));
+  color: var(--texto);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Títulos con letra elegante */
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Texto con letra cursiva (tipo manuscrito) */
+.script {
+  font-family: 'Dancing Script', cursive;
+  color: var(--rosa);
+}
+
+/* Cada sección de la página */
+section {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 84px 20px;
+}
+
+section > h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Frase debajo del título de cada sección */
+.sub {
+  text-align: center;
+  color: var(--texto-suave);
+  margin-bottom: 40px;
+}
+
+/* Aviso pequeño "texto de ejemplo" (puedes borrar estos avisos del HTML) */
+.ex {
+  display: block;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--texto-suave);
+  opacity: 0.8;
+  margin-top: -28px;
+  margin-bottom: 34px;
+}
+
+
+/* ---------- 3. PORTADA (HERO) ---------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;            /* ocupa toda la pantalla */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero .script {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 13vw, 7rem);
+  margin: 8px 0 14px;
+}
+
+.hero h1 em {                    /* el símbolo & entre los nombres */
+  color: var(--rosa);
+  font-style: italic;
+}
+
+.hero p {
+  color: var(--texto-suave);
+  max-width: 460px;
+  font-size: 1.05rem;
+}
+
+/* Corazón que late */
+.heart {
+  font-size: 2.6rem;
+  margin-top: 22px;
+  color: var(--rosa);
+  animation: latido 1.4s infinite;
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.25); }
+  30%      { transform: scale(1); }
+  45%      { transform: scale(1.18); }
+}
+
+/* Botón "Descubre nuestra historia" */
+.down {
+  margin-top: 34px;
+  padding: 10px 22px;
+  color: var(--rosa);
+  text-decoration: none;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 99px;
+  transition: transform 0.2s;
+}
+
+.down:hover {
+  transform: translateY(3px);
+}
+
+
+/* ---------- 4. CONTADOR ---------- */
+.counter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Cada cajita (años, meses, días...) */
+.unit {
+  padding: 22px 10px;
+  text-align: center;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.unit b {                        /* el número */
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--rosa);
+}
+
+.unit span {                     /* la etiqueta: "Días", "Horas"... */
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.since {                         /* "Desde el 7 de diciembre..." */
+  margin-top: 22px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 5. LÍNEA DE TIEMPO ---------- */
+.tl {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: 34px;
+}
+
+/* La línea vertical */
+.tl::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--rosa-claro), var(--rosa), var(--rosa-claro));
+}
+
+/* Cada recuerdo. Empieza invisible y aparece al hacer scroll */
+.ev {
+  position: relative;
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+.ev.in {                         /* clase que agrega el script al aparecer */
+  opacity: 1;
+  transform: none;
+}
+
+/* Corazoncito sobre la línea */
+.ev::before {
+  content: "♥";
+  position: absolute;
+  left: -34px;
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  color: #fff;
+  background: var(--rosa);
+  border-radius: 50%;
+}
+
+.ev time {                       /* la fecha */
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.ev h3 {
+  font-size: 1.5rem;
+  margin: 2px 0 4px;
+}
+
+.ev p {
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 6. GALERÍA DE FOTOS ---------- */
+.gwrap {
+  position: relative;
+}
+
+/* La tira que se desliza de lado */
+.gal {
+  display: flex;
+  gap: 16px;
+  padding: 6px 4px 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;  /* se detiene en cada foto */
+  scrollbar-width: thin;
+}
+
+/* Cada recuadro de foto (vacío) */
+.ph {
+  position: relative;
+  flex: 0 0 min(78%, 300px);
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  color: var(--texto-suave);
+  background: var(--tarjeta);
+  border: 2px dashed var(--rosa-claro);
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: transform 0.25s;
+}
+
+.ph:hover {
+  transform: rotate(-1.2deg) scale(1.02);
+}
+
+/* Recuadro que ya tiene foto: marco blanco tipo polaroid */
+.ph.has {
+  border: 6px solid #fff;
+  box-shadow: 0 10px 26px #0002;
+}
+
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Texto sobre la foto */
+.ph .cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 14px 12px;
+  text-align: left;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: #fff;
+  background: linear-gradient(transparent, #0008);
+}
+
+.ph big {                        /* el emoji de cámara */
+  display: block;
+  font-size: 2rem;
+  color: var(--rosa);
+}
+
+/* Flechas ‹ › */
+.gb {
+  position: absolute;
+  top: 42%;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  font-size: 1.2rem;
+  color: var(--rosa);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.gb.l { left: -6px; }
+.gb.r { right: -6px; }
+
+
+/* ---------- 7. RAZONES (tarjetas que se voltean) ---------- */
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.rc {                            /* contenedor de cada tarjeta */
+  height: 150px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.rc div {                        /* la pieza que gira */
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s;
+}
+
+.rc.flip div {                   /* al tocar, gira 180° */
+  transform: rotateY(180deg);
+}
+
+/* Las dos caras de la tarjeta */
+.rc span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  backface-visibility: hidden;
+}
+
+.rc .f {                         /* cara de adelante: el título */
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--rosa);
+  background: var(--tarjeta);
+}
+
+.rc .b {                         /* cara de atrás: la explicación */
+  color: #fff;
+  background: linear-gradient(135deg, var(--rosa), var(--rosa-claro));
+  transform: rotateY(180deg);
+}
+
+
+/* ---------- 8. CARTA ---------- */
+.env {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Botón del sobre */
+.seal {
+  width: 100%;
+  padding: 46px 20px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.seal:hover {
+  transform: translateY(-3px);
+}
+
+.seal .e {                       /* emoji del sobre */
+  display: block;
+  font-size: 3.4rem;
+}
+
+.seal small {
+  color: var(--texto-suave);
+}
+
+/* La hoja de la carta: cerrada por defecto */
+.letter {
+  max-height: 0;
+  margin-top: 18px;
+  overflow: hidden;
+  text-align: left;
+  color: #4a2a33;
+  background: #fffdf9;
+  border-radius: 18px;
+  opacity: 0;
+  transition: max-height 1.2s ease, opacity 1s;
+}
+
+.letter.open {                   /* se abre al tocar el sobre */
+  max-height: 1600px;
+  opacity: 1;
+  box-shadow: 0 14px 36px #0002;
+}
+
+.letter .in {
+  padding: 34px 28px;
+}
+
+.letter p {
+  margin-bottom: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+.letter .sig {                   /* la firma */
+  margin-top: 10px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--rosa);
+}
+
+
+/* ---------- 9. PIE DE PÁGINA ---------- */
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 50px 20px 70px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+footer .script {
+  font-size: 2rem;
+}
